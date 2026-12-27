@@ -1,0 +1,317 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>从经验到规则 · AI 原生运营方法论 — 尚津</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav solid-dark">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="dot"></span>尚津<em>职业生涯全景</em></a>
+    <button class="nav-toggle" aria-label="menu"><span></span></button>
+    <nav class="nav-links">
+      <a href="index.html#top">首页</a>
+      <a href="index.html#timeline">工作时间轴</a>
+      <a href="index.html#projects">项目介绍</a>
+      <a href="index.html#portfolio">作品集</a>
+      <a href="index.html#ai" class="on">AI 驱动的工作流程</a>
+    </nav>
+  </div>
+</header>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumb">Method · 从经验到规则</div>
+    <h1>从经验到规则 · AI 原生运营方法论</h1>
+    <p class="lead">我和 AI 的协同方式是：<b>human steer, agent execute</b>。<span class="muted">—— HashiCorp 创始人 Mitchell Hashimoto</span><br>AI 负责工具调用和部署，我负责制定业务流程、数据规则、调整信息展示层级、数据回收和内部管理。</p>
+    <div class="meta"><span>能力五层</span><span>工程五层</span><span>认知四象限</span><span>六能力 · 八口诀</span><span>AI 交付四轴</span><span>深度问询 12 问</span></div>
+  </div>
+</section>
+
+<div class="pbody">
+  <div class="pwrap">
+
+    <!-- 1 能力五层 -->
+    <div class="rv" style="margin-bottom:64px" id="layers">
+      <div class="sec-head" style="margin-bottom:30px;grid-template-columns:1fr">
+        <div><h2 style="font-size:24px">能力五层：我在哪一格</h2>
+        <p class="sub">绝大多数运营停在 L1–L2。差异化在 L3–L4，天花板在 L5。</p></div>
+      </div>
+      <div class="layers">
+        <div class="layer"><div class="lv">L1</div><div class="d"><b>使用者</b><span>会提问、会要答案、会写文案</span></div><div class="b">早已越过</div></div>
+        <div class="layer"><div class="lv">L2</div><div class="d"><b>编排者</b><span>多轮迭代、会让 AI 改稿</span></div><div class="b">早已越过</div></div>
+        <div class="layer cur"><div class="lv">L3</div><div class="d"><b>系统设计者</b><span>产出变成可复用资产：规则文件、验收清单、版本回滚</span></div><div class="b">稳定站住</div></div>
+        <div class="layer cur"><div class="lv">L4</div><div class="d"><b>治理者</b><span>主动给 AI 设边界：什么不能做、冲突谁裁决、怎么留痕</span></div><div class="b">稀缺项</div></div>
+        <div class="layer"><div class="lv">L5</div><div class="d"><b>组织赋能者</b><span>让不懂技术的人能用、能验收、能接手</span></div><div class="b">雏形已现</div></div>
+      </div>
+    </div>
+
+    <!-- 2 工程五层 · 逐层自检 -->
+    <div class="rv" style="margin-bottom:64px" id="eng5check">
+      <div class="sec-head" style="margin-bottom:8px;grid-template-columns:1fr">
+        <div><h2 style="font-size:24px">工程五层 · 逐层自检</h2>
+        <p class="sub">五层框架是行业共识，不是我发明的。我拿它逐层对照自己的项目：哪层已实践、哪层最薄，标得清清楚楚。</p></div>
+      </div>
+
+      <div class="erow">
+        <div class="el"><span class="n">①</span><b>模型层</b><span class="mn">定智商</span><span class="est done">已实践</span></div>
+        <div class="er">
+          <p class="eprop"><i>行业命题</i>按任务难度分派模型，不要用旗舰模型做口算题。</p>
+          <p class="egen"><b>总</b>模型路由，兼顾成本和质量。</p>
+          <p class="efen"><b>分</b>方案、推导：旗舰模型 GPT 6.3 Astra；工程执行：Codex 智能体；素材施工：千问 Token Plan；多智能体联动，记忆层协同。</p>
+          <p class="eres"><b>结果</b>把老板的一句话，变成可评估、可部署、成本可控、可验收的全套业务流程。</p>
+        </div>
+      </div>
+
+      <div class="erow">
+        <div class="el"><span class="n">②</span><b>工具层</b><span class="mn">定能力</span><span class="est done">已实践</span></div>
+        <div class="er">
+          <p class="eprop"><i>行业命题</i>连接标准化加边界容错，AI 才能作用于真实世界。</p>
+          <p class="egen"><b>总</b>打通真实系统，AI 能干活的入口。</p>
+          <p class="efen"><b>分</b>Keeta 烽火台、无老板后台、米家云设备、Google Sheets、MCP / CLI 接入。规则：不绕登录、防接口轰炸、隐私与工资数据不进代码库。</p>
+          <p class="eres"><b>结果</b>建立可靠的数据来源，筛选 116 个运营字段，骑手的平台数据稳定服务线下管理要求。</p>
+        </div>
+      </div>
+
+      <div class="erow">
+        <div class="el"><span class="n">③</span><b>记忆层</b><span class="mn">定经验</span><span class="est part">部分实践</span></div>
+        <div class="er">
+          <p class="eprop"><i>行业命题</i>短期记忆、长期知识、维护业务状态，三套都缺不得。</p>
+          <p class="egen"><b>总</b>规则写进文件，知识可以复用。</p>
+          <p class="efen"><b>分</b>项目宪法、21 条执行口径、Stable / Working / Release 版本留痕、交接包。指标的定义、稳定来源、分级、清洗、组合计算，全部落成文档。</p>
+          <p class="eres"><b>结果</b>知识沉淀和复用：换会话、换人不用重讲；海外员工按一套文档培训和执行，自动同步。</p>
+          <p class="egap"><b>缺口</b>结构化知识库、外部事实锚点（P2 行动）。</p>
+        </div>
+      </div>
+
+      <div class="erow">
+        <div class="el"><span class="n">④</span><b>编排层</b><span class="mn">定稳定</span><span class="est done">已实践 · 最强一层</span></div>
+        <div class="er">
+          <p class="eprop"><i>行业命题</i>十步自由发挥只剩约 35% 成功率，主干必须锁死。</p>
+          <p class="egen"><b>总</b>主干用流程锁死，AI 只管节点。</p>
+          <p class="efen"><b>分</b>六道闸门、9 条工作流、12 份模板、18 节点入职状态机。策略路径进流程：骑手单车 UE 测算、上线预警采集位置做前置管控、借款白名单自动拦截。</p>
+          <p class="eres"><b>结果</b>精细化运营标准化：骑手上线、配送服务、合规状态监控；薪酬结算、线下借款按照规则执行。</p>
+        </div>
+      </div>
+
+      <div class="erow">
+        <div class="el"><span class="n">⑤</span><b>工程底座</b><span class="mn">定生死</span><span class="est part">已实践 ＋ 待补</span></div>
+        <div class="er">
+          <p class="eprop"><i>行业命题</i>可观测、评测、护栏，占落地工作量一半以上。</p>
+          <p class="egen"><b>总</b>有评测、有护栏，别人敢接手。</p>
+          <p class="efen"><b>分</b>自动评测：只报可验证的数字，来源标注。发布门禁跑前置检查。护栏：物理操作 / 账号授权 / 对外内容人工确认、规则冲突上报。</p>
+          <p class="eres"><b>结果</b>组织效能提升：量化体系评估业务效率和质量，流程停留时长、材料出错率可查，自动流转和存档提升跨部门协同。</p>
+          <p class="egap"><b>待补</b>度量基线、数据源韧性（P0 行动）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 认知四象限 -->
+    <div class="rv" style="margin-bottom:64px" id="quad">
+      <div class="sec-head" style="margin-bottom:8px;grid-template-columns:1fr">
+        <div><h2 style="font-size:24px">认知四象限 · 我的 AI 能力自评</h2>
+        <p class="sub">乔哈里窗搬到自己身上扫了一遍。四个象限各证明一件事：能交付、好合作、有底子、能成长。</p></div>
+      </div>
+
+      <div class="qaxis-top"><span>我知道 →</span><span class="sp"></span><span>→ 我不知道</span></div>
+      <div class="qwrap">
+        <div class="qaxis-side"><span>我<br>会</span><span class="sp"></span><span>我<br>不<br>会</span></div>
+        <div class="quad">
+          <div class="qcell">
+            <div class="qh"><span class="qn">Ⅰ 知道自己知道</span><span class="qc">6 项硬资产</span></div>
+            <p class="qsub">有交付物、在使用、可点开验证</p>
+            <ul class="qlist">
+              <li>业务领域建模（8 角色 × 18 环节 × 3 套状态，真实在跑）</li>
+              <li>权限与流程设计（最小授权、导出脱敏）</li>
+              <li>指标口径压实（时区、MTD、TOP3 并列逐条可复验）</li>
+              <li>版本工程（Stable · Working · Release ＋ 门禁）</li>
+              <li>交付即文件（六类格式多次落盘）</li>
+              <li>视觉规格输出（Logo、海报、大屏配色）</li>
+            </ul>
+            <p class="qsay">「我不背方法论，我开系统给你看。」</p>
+          </div>
+          <div class="qcell">
+            <div class="qh"><span class="qn">Ⅲ 不知道自己知道</span><span class="qc">10 项隐性能力</span></div>
+            <p class="qsub">顺手能做对，专业里有名字</p>
+            <ul class="qlist">
+              <li>苏格拉底式逆学习（用提问吸收 DA 考核、Iqama 合规、发薪结算）</li>
+              <li>容错设计直觉</li>
+              <li>验收标准 AC 制定</li>
+              <li>Backlog 优先级排序</li>
+              <li>领域建模直觉（状态机、RBAC）</li>
+              <li>人机边界产品思维</li>
+              <li>版本工程直觉</li>
+              <li>可执行的审美标准</li>
+              <li>合规安全敏感度</li>
+              <li>方法可迁移性</li>
+            </ul>
+            <p class="qsay">「这些能力原本没名字，AI 让我看见它们的学名。」</p>
+          </div>
+          <div class="qcell">
+            <div class="qh"><span class="qn">Ⅱ 知道自己不知道</span><span class="qc">6 类能力边界</span></div>
+            <p class="qsub">每条带补偿动作，不含糊说「我不会」</p>
+            <ul class="qlist">
+              <li><b>编程</b>不写代码，但学会问「哪几件事你还没验证到？」</li>
+              <li><b>技术底层</b>会用但不成体系</li>
+              <li><b>数据分析</b>取数 SQL 精通，BI 能搭看板（帆软、飞书），但达不到数据工程师级统计</li>
+              <li><b>原型工具</b>低保真靠 AI 出图，我管判断</li>
+              <li><b>项目管理</b>规则正收敛为规格资产（P1）</li>
+              <li><b>英语</b>CET-6、海外驻场，但深度对话能力不足</li>
+            </ul>
+            <p class="qsay">「我不说『我不会』，我说『边界在哪、怎么补』。」</p>
+          </div>
+          <div class="qcell act">
+            <div class="qh"><span class="qn">Ⅳ 不知道自己不知道</span><span class="qc">6 条盲区 → 已转行动</span></div>
+            <p class="qsub">全部转成 P0–P3 行动清单</p>
+            <ul class="qlist acts">
+              <li><b>P0</b>建度量基线：每个项目记省时、错率、成本</li>
+              <li><b>P0</b>数据源韧性：备份、数据版本、权限审计</li>
+              <li><b>P1</b>用 AI 带学基础 Python</li>
+              <li><b>P1</b>放开边界做一次创意类对照</li>
+              <li><b>P2</b>外部事实锚点替代追问 AI</li>
+              <li><b>P3</b>从「交付即文件」走到「交付 ＋ 运营 ＋ 迭代」</li>
+            </ul>
+            <p class="qsay">「第四维是这份自评最值钱的部分——知道自己不知道，是成长的起点。」</p>
+          </div>
+        </div>
+      </div>
+      <p class="qnote">呈现规则：第四维只展示行动清单。</p>
+    </div>
+
+    <!-- 4 六项核心能力 + 八条口诀 -->
+    <div class="rv" style="margin-bottom:64px" id="abilities">
+      <div class="sec-head" style="margin-bottom:8px;grid-template-columns:1fr">
+        <div><h2 style="font-size:24px">六项核心能力</h2>
+        <p class="sub">每项都配一个真实场景，以及面试时可以直接说出口的一句话。</p></div>
+      </div>
+
+      <div class="abl">
+        <div class="t"><span class="no">01</span><h3>业务翻译力 · 把管理经验变成可执行规则</h3></div>
+        <p class="case"><b>实例：</b>把迟到、缺勤、不回锁区收敛成「最大下线时长 = 班次时长 ×（1 − 最低有效在线比例）」，并坚持区分「班次累计非有效在线」与「当前连续离线」两个字段。这个公式 AI 给不出来，因为它不知道我们的班次结构和平台底线。</p>
+        <p class="say">「AI 负责算，我负责定义算什么、怎么算、哪两个字段不能混。」</p>
+      </div>
+
+      <div class="abl">
+        <div class="t"><span class="no">02</span><h3>分工设计力 · 把 AI 当团队，不是工具</h3></div>
+        <p class="case"><b>实例：</b>三层分工——我负责需求定义与业务裁决，AI 负责产品架构与工程执行。背景写进「宪法」：运营能力极强但无技术背景，用业务语言对话，给傻瓜式操作清单，每个阶段必须有验收标准。唯一的日常操作界面必须是表格，禁止要求我编辑配置文件。</p>
+        <p class="say">「我不写代码，但我写 AI 的岗位说明书和验收标准。」</p>
+      </div>
+
+      <div class="abl">
+        <div class="t"><span class="no">03</span><h3>流程治理力 · 让 AI 的产出可控</h3></div>
+        <p class="case"><b>实例：</b>六道闸门：线框 → 原型 → 低保真 → 高保真 → Working → Stable，每道等确认；未经确认不得修改业务规则；不允许「顺便优化」核心逻辑。对 AI 视频不只用眼睛看——用本地语音识别多配置交叉核验口号是否完整，结论文档仍标注「需人工确认」。</p>
+        <p class="say">「我管 AI 像管供应商：打样确认、批次验收、版本留痕、不合格退回。」</p>
+      </div>
+
+      <div class="abl">
+        <div class="t"><span class="no">04</span><h3>风险治理力 · 把「不做什么」写成制度</h3></div>
+        <p class="case"><b>实例：</b>开工前先枚举 18 条容易被忽视的风险，再浓缩进项目宪法。WhatsApp 接待机器人存在重复发送缺陷时，业务裁决是「宁漏发、不重复骚扰」，并写进文档与双开关机制。红线：不调用未公开接口、不绕过登录、不破解验证码；骑手隐私与工资数据不进代码库。</p>
+        <p class="say">「我对 AI 的价值不是让它更快，是让它不闯祸。」</p>
+      </div>
+
+      <div class="abl">
+        <div class="t"><span class="no">05</span><h3>数据治理力 · 口径是生命线</h3></div>
+        <p class="case"><b>实例：</b>看板上「未知」必须与「真实零」区分；MTD 只计已完成订单；产能与体验两套评级口径不混用；Mock、估算、已确认数据强制分色标注；每个指标显示更新时间。招聘漏斗亲自定义到 11 个字段——「其他」太多就起不到分析作用。</p>
+        <p class="say">「看板可以丑，口径不能错。错误的口径比没有数据更可怕，因为它让你自信地做错决策。」</p>
+      </div>
+
+      <div class="abl">
+        <div class="t"><span class="no">06</span><h3>组织赋能力 · 让别人能用、能接手</h3></div>
+        <p class="case"><b>实例：</b>交接包按读者分两层：给新任负责人「字不如表，表不如图」的可视化版，给他的 AI 一份技术版。RMS 的中方代操作权限设计与三语文档，让零技术背景的本地员工也能独立完成骑手入职全流程。</p>
+        <p class="say">「我系统的终点不是『我能用』，是『我走了它还能正确运行』。」</p>
+      </div>
+
+      <div class="sec-head" style="margin:56px 0 26px;grid-template-columns:1fr">
+        <div><h2 style="font-size:24px">八条方法论口诀</h2>
+        <p class="sub">单拎出来都是 9 年运营一直在做的事；合起来是一套可复用的 AI 原生运营方法。</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)">
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">① 信息密度决定功能与交互</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">先问管理需要什么信息，再决定产品长什么样。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">② 先枚举后收敛</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">我枚举、AI 校验完备性、我剪枝。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">③ 先探讨后执行</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">理解拉齐再动手，不让 AI 提前改文档。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">④ 先模拟后实战</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">拿不到权限就用别的后台练手；Mock 阶段锁死数据结构。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">⑤ 口径先行、金额后置</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">未确认的金额、罚款、薪酬一律待决，不写成制度。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">⑥ 为下游的人设计</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">骑手要一页纸，管理层要表与图，AI 要技术完整性。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">⑦ 授权最大、边界最硬</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">给最高权限，但冲突必须先指出、由我裁决。</p></div>
+        <div style="background:#fff;padding:22px 24px"><b style="font-size:14.5px">⑧ 渐进授权</b><p style="font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.8">敏感操作逐次确认；验收通过后转静默自动运行。</p></div>
+      </div>
+    </div>
+
+    <!-- 5 AI 交付能力（四轴） -->
+    <div class="rv" style="margin-bottom:64px" id="delivery">
+      <div class="sec-head" style="margin-bottom:8px;grid-template-columns:1fr">
+        <div><h2 style="font-size:24px">AI 交付能力</h2>
+        <p class="sub">四条轴：技能、工具、组织、结果。每条轴下面挂实物——不说「我会」，指给你看。</p></div>
+      </div>
+      <div class="axis4">
+        <div class="ax">
+          <span class="axn">轴 1</span>
+          <h4>我能让 AI 做什么</h4>
+          <p>网页、表格、文档、PDF、图像、视频、语音、API 全线实操。</p>
+          <div class="axev"><b>证据</b>本站 · 官网 · AIGC 视频 · 监控大屏 · 自动化</div>
+        </div>
+        <div class="ax">
+          <span class="axn">轴 2</span>
+          <h4>我用什么做</h4>
+          <p>方案推导：GPT 6.3 Astra；工程：Codex；素材：千问 Token Plan、Seedance；MCP 链接：Keeta 烽火台、米家云、Sheets、FineBI、飞书看板；部署：阿里云 Nginx、Node 脚本。</p>
+          <div class="axev"><b>证据</b>驾驶舱 · RMS · BI · 米家大屏</div>
+        </div>
+        <div class="ax">
+          <span class="axn">轴 3</span>
+          <h4>我怎么组织</h4>
+          <p>任务分派、六道闸门、并行子任务、验收回退、版本回滚。</p>
+          <div class="axev"><b>证据</b>下线时长计算器 · 脱敏阅读器</div>
+        </div>
+        <div class="ax">
+          <span class="axn">轴 4</span>
+          <h4>我做出了什么</h4>
+          <p>指标体系成 dashboard、补贴 SOP 标准化、UE 测算与预警管控、自动流转存档提效、业务知识训练出的小模型供员工问询、WhatsApp 智能客服（司机招聘留资）。</p>
+          <div class="axev"><b>证据</b>400+ 司机线索 · RMS · 75 寸驾驶舱 · 米家大屏 · 运营商月百万收入 · 交接包</div>
+        </div>
+      </div>
+      <p class="ax-cal">口径：取数 SQL 精通，BI 能搭看板（帆软、飞书），不是数据工程师级的统计能力——这句我如实说。</p>
+    </div>
+
+    <!-- 6 深度问询 · 12 问 -->
+    <div class="rv" id="faq">
+      <div class="panel-h"><h3 style="font-size:20px">深度问询 · 12 问</h3><span class="lab">Click to expand</span></div>
+      <p class="sub" style="margin:-6px 0 22px">我期待你怎么追问。每一问都给了实物或实话。</p>
+
+      <div class="acc"><button class="q">Q1 · 这套方法论是你自己想的，还是套的行业框架？</button><div class="a">框架是行业的，五层工程也不是我发明的。我做的是拿它逐层照自己的项目，标出哪层已实践、哪层最薄。这比「我总结了一套方法」更可信——因为每一层我都能说出具体做了什么、缺什么。</div></div>
+      <div class="acc"><button class="q">Q2 · 这些代码是你写的吗？</button><div class="a">不是，我也不打算学写。我只擅长：业务定义、规则制定、质量验收、推广到工作环境。下线时长的计算公式、18 个骑手全流程节点、三种骑手状态，AI 是幻想不出来的——因为它不知道我们的班次结构和内部管理规则。</div></div>
+      <div class="acc"><button class="q">Q3 · 你怎么保证 AI 没写错？</button><div class="a">三层。1. 过程逐步验收：七道，方案 → 选型 → 低保真 → 高保真 → Working → Stable → Release。2. 自动评测：能机器验的不靠眼睛，发布门禁跑发布前检查。3. 制度约束：AI 建议未经确认不成制度，Mock 必须标注。诚实讲，代码层缺陷我确实发现不了；我能做的是立刻做业务取舍，并把取舍写进机制。</div></div>
+      <div class="acc"><button class="q">Q4 · 五层里你哪一层最薄？薄在哪？</button><div class="a">最薄的是度量。我做出来的东西，跟传统运营模式比好不好，我没有验证过——做了个系统出来，容易觉得自己很强，但跟传统运营比，度量衡是什么？这个问题我以前没答上来。所以 P0 行动就是建度量基线。</div></div>
+      <div class="acc"><button class="q">Q5 · 你说「已验证」，验的是什么？有没有对照组？</button><div class="a">分两种。「做出来、被使用」的验证有实物：简历流水线、UE 测算、闸门都在跑。「做得好不好」的效果验证正在补——这就是 P0 度量基线的由来。哪种是哪种，我说清楚，不混着讲。</div></div>
+      <div class="acc"><button class="q">Q6 · 这套方法换个行业还成立吗？</button><div class="a">骨架成立：数据定义、口径压实、闸门、验收、交接。血肉不成立：骑手调度和智慧大屏用的是同一套方法，但口径每次都要重新学。所以我的用法是「方法 ＋ 领域重学」，不是「拿来即用」。</div></div>
+      <div class="acc"><button class="q">Q7 · 你和只会用 ChatGPT 写文案的人有什么区别？</button><div class="a">三个区别：1. 我的产出是系统不是文字，有版本、有验收、有回滚、能交接给组织；2. 我给 AI 定治理边界，什么不能做、冲突谁裁决、怎么留痕；3. 我的产出能被非技术人员使用和验收。</div></div>
+      <div class="acc"><button class="q">Q8 · 你和产品经理有什么区别？</button><div class="a">产品经理给开发团队写需求；我给 AI 写需求，还多做三件事：给 AI 定合规边界，设计非技术人员能执行的验收标准，把系统做成能交接给零背景接手者的资产。我的需求不是文档，是可执行的规则。</div></div>
+      <div class="acc"><button class="q">Q9 · 项目最大的失败是什么？</button><div class="a">三块：真实数据接入未完成、效果未度量、运行环境单点。这三块我在文档里都如实写了，没包装成已上线。如实标注交付边界，本身就是这个项目最重要的交付物之一。</div></div>
+      <div class="acc"><button class="q">Q10 · 这套东西能被别人接手吗？</button><div class="a">能。给新负责人做过完整交接包：人读的可视化版，加对方 AI 读的技术版，含品牌规范、规则文件、版本历史。判断接手成功的标准不是页面像，是对方不问我，也能独立跑完一个完整业务流程。</div></div>
+      <div class="acc"><button class="q">Q11 · 举一个 AI 错了、你发现的例子。</button><div class="a">审批流：AI 设计成「HR 拒绝等于流程终止」。我用真实场景纠正：HR 的拒绝若不被审批人认可，应该退回重编辑再提交，不是终止——因为现实里 HR 和审批人的判断会不一致。还有一次 AI 定「30 分钟前的消息不回」，我纠正：轮询重启后刚检索到的旧消息应该回；客户问价格，积压 8 小时答案也不变。AI 的规则逻辑自洽，但只有做过现场的人知道它哪里脱离实际。</div></div>
+      <div class="acc"><button class="q">Q12 · 如果重来一次，你会改什么？</button><div class="a">三件事：开工前先写数据字典和边界用例表，不靠多轮对话补规则；第一天就埋度量，上线前记基线、上线后做对比；更早收敛规则，能砍就砍——我后来把 109 项任务砍到 52 项。规则越细 AI 越准，但变更成本越高，克制也是架构。</div></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:56px;flex-wrap:wrap;gap:16px">
+      <a class="link-arrow ink" href="index.html#ai">← 返回 AI 驱动的工作流程</a>
+      <a class="link-arrow ink" href="case-saudi.html">看它落地的项目 →</a>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="dot"></span>尚津<em>职业生涯全景</em></div>
+      <div class="foot-links"><a href="index.html#timeline">工作时间轴</a><a href="index.html#projects">项目介绍</a><a href="index.html#portfolio">作品集</a></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 尚津</span><a href="index.html">回到首页 ↑</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

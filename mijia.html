@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>米家智慧大屏 · 全屋监控 — 尚津</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ============ MIJIA STAGE (replica of production design, mock data) ============ */
+.mjv-nav{position:sticky;top:0;z-index:50;background:rgba(21,16,11,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,176,92,.14)}
+.mjv-bar{display:flex;align-items:center;gap:14px;padding:13px 0;flex-wrap:wrap}
+.mjv-bar .brand{color:#EFE2CB}
+.mjv-bar .sp{flex:1}
+.mjv-badge{font-size:10.5px;letter-spacing:.1em;padding:5px 12px;border:1px solid rgba(232,176,92,.3);color:#B3A288;white-space:nowrap}
+.mjv-badge.warn{border-color:#E8B05C;color:#E8B05C}
+.mjv-back{font-size:12px;color:#7C6E58;text-decoration:none;letter-spacing:.04em}
+.mjv-back:hover{color:#EFE2CB}
+.mjv-hero{background:#1C150E;color:#EFE2CB;padding:56px 0 20px}
+.mjv-hero h1{font-size:clamp(26px,4vw,40px);font-weight:600;letter-spacing:.01em;color:#EFE2CB}
+.mjv-hero .lead{font-size:14px;color:#B3A288;line-height:1.9;margin-top:14px;max-width:720px}
+.mjv-stagebox{position:relative;margin:30px auto 0;overflow:hidden}
+.mjv-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;
+  background:radial-gradient(1100px 640px at 14% -8%,rgba(232,176,92,.16),transparent 62%),radial-gradient(900px 560px at 96% 112%,rgba(217,119,87,.13),transparent 60%),linear-gradient(168deg,#241B12,#1C150E 70%);
+  color:#EFE2CB;font-family:"PingFang SC","Microsoft YaHei",sans-serif;padding:30px 36px 84px}
+.mjv-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(232,176,92,.05) 1px,transparent 1.4px);background-size:26px 26px}
+.mjv-grid{position:relative;display:grid;height:100%;gap:14px;grid-template-columns:290px 1fr 1.25fr 1.25fr;grid-template-rows:138px 138px 148px 230px 248px;
+  grid-template-areas:"time valve cam cam" "time door cam cam" "bal water light light" "temp temp light light" "app app est kwh"}
+.mjv-card{grid-area:auto;border:1px solid rgba(232,176,92,.26);border-radius:16px;background:rgba(42,32,22,.72);padding:16px 20px;overflow:hidden;position:relative}
+.mjv-card.a-time{grid-area:time}.mjv-card.a-valve{grid-area:valve}.mjv-card.a-door{grid-area:door}
+.mjv-card.a-cam{grid-area:cam}.mjv-card.a-water{grid-area:water}.mjv-card.a-bal{grid-area:bal}
+.mjv-card.a-temp{grid-area:temp}.mjv-card.a-est{grid-area:est}.mjv-card.a-kwh{grid-area:kwh}
+.mjv-card.a-light{grid-area:light}.mjv-card.a-app{grid-area:app}
+.mjv-t{font-size:12px;letter-spacing:.12em;color:#B3A288}
+.mjv-clock{font-size:52px;font-weight:200;letter-spacing:.06em;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+.mjv-date{font-size:13px;color:#B3A288;margin-top:2px}
+.mjv-src{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.mjv-src span{font-size:11px;color:#7C6E58}
+.mjv-src span i{font-style:normal;color:#E8B05C;margin-left:5px}
+.mjv-big{font-size:26px;font-weight:300;margin-top:8px;font-variant-numeric:tabular-nums}
+.mjv-big em{font-style:normal;font-size:12px;color:#7C6E58;margin-left:4px}
+.mjv-k{font-size:12px;color:#7C6E58;margin-top:2px}
+.mjv-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-top:9px;color:#EFE2CB}
+.mjv-row b{font-weight:500;color:#E8B05C}
+.mjv-row .off{color:#7C6E58}
+.mjv-ok{color:#9DB89A}.mjv-warn{color:#E0685C}
+.mjv-cam{display:flex;align-items:center;justify-content:center;height:100%;position:relative;border-radius:10px;
+  background:linear-gradient(135deg,rgba(56,44,30,.9),rgba(28,21,14,.95)),radial-gradient(ellipse at 32% 38%,rgba(232,176,92,.1),transparent 60%)}
+.mjv-cam .tag{font-size:13px;color:#7C6E58;letter-spacing:.2em}
+.mjv-cam .rec{position:absolute;top:14px;left:16px;display:flex;align-items:center;gap:7px;font-size:12px;color:#B3A288}
+.mjv-cam .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#E0685C;animation:mjblink 1.6s infinite}
+.mjv-cam .loc{position:absolute;bottom:14px;right:16px;font-size:12px;color:#7C6E58}
+@keyframes mjblink{50%{opacity:.2}}
+.mjv-bar2{height:6px;border-radius:3px;background:rgba(232,176,92,.12);margin-top:7px;overflow:hidden}
+.mjv-bar2 i{display:block;height:100%;background:linear-gradient(90deg,#E08A3C,#E8B05C)}
+.mjv-estrow{display:grid;grid-template-columns:96px 1fr 74px;gap:10px;align-items:center;font-size:11.5px;color:#B3A288;margin-top:6px}
+.mjv-spark{display:flex;align-items:flex-end;gap:8px;height:86px;margin-top:10px}
+.mjv-spark div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.mjv-spark i{display:block;width:100%;max-width:26px;background:linear-gradient(180deg,#E8B05C,rgba(232,176,92,.25));border-radius:4px 4px 0 0}
+.mjv-spark span{font-size:10px;color:#7C6E58}
+.mjv-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:10px;min-width:0}
+.tgrid{grid-template-columns:repeat(4,1fr)}
+.agrid{grid-template-columns:repeat(3,1fr)}
+.calgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:1080px){.tgrid{grid-template-columns:repeat(2,1fr)}.agrid{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){.calgrid{grid-template-columns:1fr}}
+.mjv-li{display:flex;justify-content:space-between;font-size:11.5px;color:#B3A288;border-bottom:1px dashed rgba(232,176,92,.09);padding-bottom:4px}
+.mjv-li b{font-weight:400;color:#EFE2CB}
+.mjv-li .on2{color:#E8B05C}.mjv-li .off2{color:#8A7A62}.mjv-li .na{color:#5C5142}
+.mjv-card.a-temp .mjv-li b.off{color:#7C6E58}
+.mjv-dock{position:absolute;left:36px;right:36px;bottom:26px;display:flex;align-items:center;gap:10px;border-top:1px solid rgba(232,176,92,.14);padding-top:16px}
+.mjv-dock .sc{font-size:12.5px;color:#B3A288;border:1px solid rgba(232,176,92,.18);border-radius:999px;padding:6px 16px}
+.mjv-dock .sc.act{color:#1C150E;background:#E8B05C;border-color:#E8B05C;font-weight:600}
+.mjv-dock .sp{flex:1}
+.mjv-dock .st{font-size:11.5px;color:#7C6E58}
+.mjv-dock .st b{color:#E8B05C;font-weight:500}
+.mjv-mocktag{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;font-size:11px;letter-spacing:.24em;color:#E8B05C;border:1px solid rgba(232,176,92,.4);border-radius:999px;padding:6px 18px;background:rgba(28,21,14,.8)}
+@media(max-width:880px){
+.mjv-stage{position:relative;transform:none!important;width:100%;height:auto;padding:18px 14px 20px}
+.mjv-stagebox{height:auto!important;width:100%!important;margin:24px auto 0!important}
+.mjv-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-template-areas:"time time" "valve door" "cam cam" "water bal" "temp temp" "light light" "est est" "kwh kwh" "app app"}
+.mjv-card{min-height:110px}
+.mjv-clock{font-size:44px}
+.mjv-mocktag{top:10px;font-size:9.5px;padding:4px 12px}
+.mjv-dock{position:relative;left:auto;right:auto;bottom:auto;flex-wrap:wrap;gap:8px;padding-top:14px;margin-top:4px}
+.mjv-dock .sp{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mjv-nav">
+  <div class="wrap">
+    <div class="mjv-bar">
+      <a class="brand" href="index.html"><span class="dot"></span>尚津<em>职业生涯全景</em></a>
+      <span class="sp"></span>
+      <span class="mjv-badge warn">mock 数据演示</span>
+      <span class="mjv-badge">未接入真实设备与家庭数据</span>
+      <a class="mjv-back" href="index.html#portfolio">← 返回作品集</a>
+    </div>
+  </div>
+</header>
+
+<section class="mjv-hero">
+  <div class="wrap">
+    <h1>米家智慧大屏 · 全屋监控</h1>
+    <p class="lead">用 AI 把一块 100 寸电视做成家庭监控终端：米家、美的、国网、历史库四路数据源，统一清洗后按「3 秒判断」分层呈现。本页全部数值为模拟数据，结构与字段来自真实设备清单。</p>
+  </div>
+  <div class="wrap">
+    <div class="mjv-stagebox" id="mjvBox">
+      <div class="mjv-stage" id="mjvStage">
+        <span class="mjv-mocktag">MOCK 数据演示</span>
+        <div class="mjv-grid">
+          <div class="mjv-card a-time">
+            <div class="mjv-clock">20:14:36</div>
+            <div class="mjv-date">2026-12-14 · 星期一 · 更新 刚刚前</div>
+            <div class="mjv-src"><span>米家<i>●</i></span><span>美的<i>●</i></span><span>国网<i>●</i></span><span>历史库<i>●</i></span></div>
+          </div>
+          <div class="mjv-card a-valve">
+            <div class="mjv-t">家庭总水阀 · 漏水</div>
+            <div class="mjv-row"><span>总水阀</span><b class="mjv-ok">已开启</b></div>
+            <div class="mjv-row"><span>漏水检测</span><b class="mjv-ok">无漏水</b></div>
+            <div class="mjv-k">2 个探头 · 漏水报警器联动关阀</div>
+          </div>
+          <div class="mjv-card a-door">
+            <div class="mjv-t">大门 / 冰箱 · 存在</div>
+            <div class="mjv-row"><span>大门</span><b>已关</b></div>
+            <div class="mjv-row"><span>冰箱门</span><b>已关</b></div>
+            <div class="mjv-row"><span>存在传感器</span><b class="mjv-ok">● 书房有人</b></div>
+          </div>
+          <div class="mjv-card a-cam">
+            <div class="mjv-cam">
+              <span class="rec">REC · 模拟画面</span>
+              <span class="tag">摄像头画面占位</span>
+              <span class="loc">客厅摄像头 · 在线</span>
+            </div>
+          </div>
+          <div class="mjv-card a-water">
+            <div class="mjv-t">水质 · 接水</div>
+            <div class="mjv-big">9<em>ppm TDS · 厨房</em></div>
+            <div class="mjv-row"><span>今日接水</span><b>3.4 L</b></div>
+            <div class="mjv-k">累计 286.1 L · 基线差口径</div>
+          </div>
+          <div class="mjv-card a-bal">
+            <div class="mjv-t">余额 · 额度</div>
+            <div class="mjv-row"><span>电费余额</span><b>218.5 元</b></div>
+            <div class="mjv-row"><span>话费余额</span><b>47.0 元</b></div>
+            <div class="mjv-row"><span>物联卡剩余</span><b>38.2 G</b></div>
+          </div>
+          <div class="mjv-card a-temp">
+            <div class="mjv-t">各房实时温度</div>
+            <div class="mjv-list tgrid">
+              <div class="mjv-li"><span>主卧</span><b>21.6°C</b></div>
+              <div class="mjv-li"><span>父母房</span><b>20.8°C</b></div>
+              <div class="mjv-li"><span>书房</span><b>23.4°C</b></div>
+              <div class="mjv-li"><span>客厅</span><b>22.0°C · 58%</b></div>
+              <div class="mjv-li"><span>餐厅</span><b>21.2°C · 60%</b></div>
+              <div class="mjv-li"><span>主卫</span><b>20.4°C · 47%</b></div>
+              <div class="mjv-li"><span>次卫</span><b class="off">N/R</b></div>
+              <div class="mjv-li"><span>阳台</span><b class="off">N/R</b></div>
+            </div>
+          </div>
+          <div class="mjv-card a-light">
+            <div class="mjv-t">灯光 · 3 亮 / 11 在网 / 4 离线</div>
+            <div class="mjv-list">
+              <div class="mjv-li"><span>书房灯</span><b class="on2">亮</b></div>
+              <div class="mjv-li"><span>客厅主灯</span><b class="on2">亮</b></div>
+              <div class="mjv-li"><span>餐厅灯</span><b class="off2">灭</b></div>
+              <div class="mjv-li"><span>餐边柜灯带</span><b class="off2">灭</b></div>
+              <div class="mjv-li"><span>楼梯灯带</span><b class="off2">灭</b></div>
+              <div class="mjv-li"><span>主卧床头灯</span><b class="on2">亮</b></div>
+              <div class="mjv-li"><span>厨房灯带</span><b class="na">离线</b></div>
+              <div class="mjv-li"><span>次卧主灯</span><b class="na">离线</b></div>
+            </div>
+          </div>
+          <div class="mjv-card a-app">
+            <div class="mjv-t">家电动态 · 2 运行 / 其余待机</div>
+            <div class="mjv-list agrid">
+              <div class="mjv-li"><span>客厅空调</span><b class="on2">运行 26°C</b></div>
+              <div class="mjv-li"><span>主卧空调</span><b class="off2">待机</b></div>
+              <div class="mjv-li"><span>书房空调</span><b class="off2">待机</b></div>
+              <div class="mjv-li"><span>餐厅空调</span><b class="off2">待机</b></div>
+              <div class="mjv-li"><span>燃气热水器</span><b class="on2">运行</b></div>
+              <div class="mjv-li"><span>管线机 · 洗衣机 · 干衣机</span><b class="off2">待机</b></div>
+            </div>
+          </div>
+          <div class="mjv-card a-est">
+            <div class="mjv-t">今日预估电量构成</div>
+            <div class="mjv-big">≈ 11.2<em>kWh ≈ 5.38 元</em></div>
+            <div class="mjv-estrow"><span>空调（米家日差）</span><div class="mjv-bar2"><i style="width:62%"></i></div><span>2.90 · 1.39元</span></div>
+            <div class="mjv-estrow"><span>干衣机</span><div class="mjv-bar2"><i style="width:34%"></i></div><span>0.86 · 0.41元</span></div>
+            <div class="mjv-estrow"><span>灯光估算</span><div class="mjv-bar2"><i style="width:26%"></i></div><span>1.05 · 0.50元</span></div>
+            <div class="mjv-estrow"><span>燃气热水器</span><div class="mjv-bar2"><i style="width:22%"></i></div><span>0.77 · 0.37元</span></div>
+            <div class="mjv-estrow"><span>浴霸 / 洗衣机 / 插座</span><div class="mjv-bar2"><i style="width:18%"></i></div><span>1.21 · 0.58元</span></div>
+          </div>
+          <div class="mjv-card a-kwh">
+            <div class="mjv-t">历史电费 · 近 7 日</div>
+            <div class="mjv-spark">
+              <div><i style="height:46%"></i><span>12-08</span></div>
+              <div><i style="height:58%"></i><span>12-09</span></div>
+              <div><i style="height:42%"></i><span>12-10</span></div>
+              <div><i style="height:70%"></i><span>12-11</span></div>
+              <div><i style="height:62%"></i><span>12-12</span></div>
+              <div><i style="height:50%"></i><span>12-13</span></div>
+              <div><i style="height:38%"></i><span>12-14</span></div>
+            </div>
+            <div class="mjv-k">今日 6.8 元 · 12.4 kWh｜累计 11,860 元</div>
+          </div>
+        </div>
+        <div class="mjv-dock">
+          <span class="sc act">在家</span><span class="sc">全屋静</span><span class="sc">晚安</span><span class="sc">阅读</span><span class="sc">勿扰</span><span class="sc">外出</span><span class="sc">度假</span><span class="sc">工作</span><span class="sc">睡眠</span>
+          <span class="sp"></span>
+          <span class="st">米家 <b>76 台在线</b></span>
+          <span class="st">无老板 <b>运营看板 · 模拟</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-meta"><span class="no">STEP</span><span class="cn">Capability Chain</span></div>
+      <div>
+        <h2 style="font-size:24px">这块屏背后的四步能力链</h2>
+        <p class="sub">从「要看见什么」到「数据怎么算对」，每一步都是运营判断，不是前端技术。</p>
+      </div>
+    </div>
+
+    <div class="mj-steps rv">
+      <div class="mj-step">
+        <span class="sn">STEP 1</span>
+        <h4>数据定义</h4>
+        <p>先定这块屏要支撑哪些 3 秒判断：水、电、门、温度、有人没人。每个字段有来源、刷新频率、空值语义——N/R（未知）不等于 0（关闭）。</p>
+      </div>
+      <div class="mj-step">
+        <span class="sn">STEP 2</span>
+        <h4>整理与清洗</h4>
+        <p>真实设备数据有坑，逐个处理：管线机用水量是装机累计，要做当日基线差；净水器产水是单周期瞬时值，不能当今日总量；滤芯分两级，寿命分开采；电量按米家日差与插座积分两路对账。</p>
+      </div>
+      <div class="mj-step">
+        <span class="sn">STEP 3</span>
+        <h4>UI 信息层级</h4>
+        <p>按信息密度分层：一眼层（水阀、大门、漏水）；一点层（温度、灯光、家电）；深看层（电量构成、历史电费）。摄像头占最大面积——看见，是大屏的第一职责。</p>
+      </div>
+      <div class="mj-step">
+        <span class="sn">STEP 4</span>
+        <h4>AI 工程化</h4>
+        <p>数据层和展示层分离，mock 与真实设备只换适配层；发布走版本门禁；页面标注模拟数据，公开版零真实账号接入。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="panel rv">
+      <div class="panel-h"><h3>口径与边界</h3><span class="lab">Data contract · Edge cases · Honesty</span></div>
+      <div class="calgrid">
+        <div style="background:var(--paper-2);padding:24px 26px;border:1px solid var(--line)">
+          <b style="font-size:14px">数据契约摘要</b>
+          <p style="font-size:12.5px;color:var(--grey);line-height:1.9;margin-top:10px">字段表节选：device_id、归一后名称、在线状态（在线 / 离线 / 未知）、温度（null ≠ 0）、累计值到当日值的基线规则、事件类型 12 枚举。</p>
+        </div>
+        <div style="background:var(--paper-2);padding:24px 26px;border:1px solid var(--line)">
+          <b style="font-size:14px">边界用例</b>
+          <p style="font-size:12.5px;color:var(--grey);line-height:1.9;margin-top:10px">设备离线：显示未知，保留最后数值灰显；数据超时 90s：角标变红；服务重启：当日基线从历史库回补，当天数字不归零；夜间模式：降亮度，事件流不播音。</p>
+        </div>
+        <div style="background:var(--paper-2);padding:24px 26px;border:1px solid var(--line)">
+          <b style="font-size:14px">诚实标注</b>
+          <p style="font-size:12.5px;color:var(--grey);line-height:1.9;margin-top:10px">顶部常驻徽章「mock 数据演示」；数据结构来自真实设备清单，数值为模拟；不接入真实米家账号。线上另有密码保护的实时版，不对求职者开放。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:56px;flex-wrap:wrap;gap:16px">
+      <a class="link-arrow ink" href="index.html#portfolio">← 返回作品集</a>
+      <a class="link-arrow ink" href="method.html#delivery">看这套能力的完整交付清单 →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><span class="dot"></span>尚津<em>职业生涯全景</em></div>
+      <div class="foot-links"><a href="index.html#projects">项目介绍</a><a href="index.html#portfolio">作品集</a><a href="method.html">AI 方法论</a></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 尚津</span><a href="index.html">回到首页 ↑</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var box=document.getElementById('mjvBox'),stage=document.getElementById('mjvStage');
+  if(!box||!stage)return;
+  var tries=0;
+  var fit=function(){
+    if(window.innerWidth<=880){
+      stage.style.transform='none';
+      box.style.height='auto';
+      box.style.width='100%';
+      box.style.margin='24px auto 0';
+      return;
+    }
+    var w=box.parentElement.clientWidth;
+    if(w<10 && tries++<60){setTimeout(fit,150);return;}
+    var s=Math.min(1,w/1920);
+    stage.style.transform='scale('+s+')';
+    box.style.height=(1080*s)+'px';
+    box.style.width=(1920*s)+'px';
+    box.style.margin='30px auto 0';
+  };
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('load',fit);
+  document.addEventListener('visibilitychange',fit);
+})();
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
