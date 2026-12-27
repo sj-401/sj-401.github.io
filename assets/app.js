@@ -799,8 +799,8 @@
     for (var j = 1; j <= 32; j++) COMM_PAGES.push('assets/deck/p' + (j < 10 ? '0' + j : j) + '.jpg');
     var COMM_TITLES = ["封面 · 商业化方案", "网约车市场高光时刻", "定制化车型稀缺", "新租赁模式机遇", "智能座舱设计", "上下车便捷设计", "空间与视野", "座椅可躺可坐", "沉浸式座舱", "车载大屏", "司机休息区", "座椅通风按摩", "提升有效运营时长", "模块化车身快修快换", "越坐越舒适", "补贴驱动现状", "新租赁经济降本增效", "车辆降本", "金融保险降本", "司机招募降本", "管理降本", "订单渠道多元化", "开辟出行新场景", "月增收测算", "改变出行行业链路", "数字屏零售柜小程序", "全新链路式营销", "特色推荐", "AIGC 内容", "多方共享运营收益", "探索下一程", "结尾页"];
 
-    /* 悬停触发：时间轴证据 / 项目卡 —— 作品集卡片只走点击（v5.6 取消悬停放大） */
-    var HOVER_SEL = '.lb-item, .prj-card';
+    /* 悬停触发：仅时间轴证据 —— 项目卡与作品集只走点击（v5.7） */
+    var HOVER_SEL = '.lb-item';
     document.addEventListener('mouseover', function (e) {
       var t = e.target.closest(HOVER_SEL);
       if (!t) return;
@@ -923,4 +923,130 @@
       }, 120 + i * 90);
     });
   }
+})();
+
+/* ================= v5.7 UE：点阵 / 自定义光标 / 倾斜卡 ================= */
+(function(){
+  if(!document.body.classList.contains('ue'))return;
+  if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var hero=document.querySelector('.hero');
+
+  /* ---- 点阵场工厂：hero（亮白）+ 全局置底（弱墨） ---- */
+  var ACC=[245,197,24];
+  function makeField(cv,opts){
+    var ctx=cv.getContext('2d'),W=0,H=0,dots=[],mx=-9e4,my=-9e4;
+    function build(){
+      dots=[];
+      var ox=(W%opts.SP)/2,oy=(H%opts.SP)/2;
+      for(var y=oy;y<H;y+=opts.SP)for(var x=ox;x<W;x+=opts.SP)dots.push({x:x,y:y,dx:0,dy:0,vx:0,vy:0});
+    }
+    function size(){
+      var d=Math.min(window.devicePixelRatio||1,2);
+      W=opts.fixed?window.innerWidth:cv.parentElement.clientWidth;
+      H=opts.fixed?window.innerHeight:cv.parentElement.clientHeight;
+      cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';
+      ctx.setTransform(d,0,0,d,0,0);build();
+    }
+    window.addEventListener('resize',size);size();
+    var host=opts.fixed?window:cv.parentElement;
+    host.addEventListener('mousemove',function(e){
+      if(opts.fixed){mx=e.clientX;my=e.clientY;}
+      else{var r=host.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;}
+    });
+    host.addEventListener('mouseleave',function(){mx=-9e4;my=-9e4;});
+    return {step:function(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<dots.length;i++){
+        var d=dots[i];
+        var dx=mx-d.x,dy=my-d.y,d2=dx*dx+dy*dy,tx=0,ty=0,heat=0;
+        if(d2<opts.R*opts.R){
+          var dist=Math.sqrt(d2)||1,f=(opts.R-dist)/opts.R;
+          tx=-dx/dist*f*f*24;ty=-dy/dist*f*f*24;heat=f;
+        }
+        d.vx+=(tx-d.dx)*0.15;d.vy+=(ty-d.dy)*0.15;
+        d.vx*=0.76;d.vy*=0.76;d.dx+=d.vx;d.dy+=d.vy;
+        var a=opts.base+heat*0.62;
+        var cr=Math.round(opts.c0[0]+(ACC[0]-opts.c0[0])*heat);
+        var cg=Math.round(opts.c0[1]+(ACC[1]-opts.c0[1])*heat);
+        var cb=Math.round(opts.c0[2]+(ACC[2]-opts.c0[2])*heat);
+        ctx.fillStyle='rgba('+cr+','+cg+','+cb+','+a.toFixed(3)+')';
+        ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,opts.rad+heat*1.35,0,6.283);ctx.fill();
+      }
+    }};
+  }
+  /* 全局：fixed 置底，浅墨弱点阵，推开变黄不变 */
+  var gd=document.createElement('canvas');gd.id='dotglobal';gd.setAttribute('aria-hidden','true');
+  document.body.appendChild(gd);
+  var fields=[ makeField(gd,{fixed:true,SP:30,R:96,base:0.055,rad:1.0,c0:[16,20,24]}) ];
+  /* hero：白点亮阵 */
+  if(hero){
+    var cv=document.createElement('canvas');cv.id='dotfield';cv.setAttribute('aria-hidden','true');
+    hero.appendChild(cv);
+    fields.push(makeField(cv,{fixed:false,SP:27,R:96,base:0.14,rad:1.15,c0:[255,255,255]}));
+  }
+  var raf=0;
+  function tick(){
+    for(var i=0;i<fields.length;i++)fields[i].step();
+    raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){cancelAnimationFrame(raf);raf=0;}
+    else if(!raf)raf=requestAnimationFrame(tick);
+  });
+
+  /* ---- 自定义光标：可点卡片上 小手+查看 ---- */
+  var qc=document.createElement('div');qc.id='qcursor';qc.setAttribute('aria-hidden','true');
+  qc.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3"/><path d="M10.2 10.5V4.4a1.6 1.6 0 0 1 3.2 0v6.1"/><path d="M13.4 10.8V6.2a1.6 1.6 0 0 1 3.2 0v6.4"/><path d="M16.6 12.6v-2a1.6 1.6 0 0 1 3.2 0v5.1a5.6 5.6 0 0 1-5.6 5.6h-2.4a5.2 5.2 0 0 1-4-1.9l-3.2-4a1.7 1.7 0 0 1 2.6-2.1l1.6 1.7V11.5"/></svg>查看';
+  document.body.appendChild(qc);
+  var qx=0,qy=0,px=qx,py=qy;
+  addEventListener('mousemove',function(e){
+    qx=e.clientX;qy=e.clientY;
+    if(px===0&&py===0){px=qx;py=qy;}
+    var t=e.target.closest('.qc-target');
+    qc.classList.toggle('on',!!t);
+  });
+  (function follow(){px+=(qx-px)*0.4;py+=(qy-py)*0.4;qc.style.left=px+'px';qc.style.top=py+'px';requestAnimationFrame(follow);})();
+
+  /* ---- 倾斜卡片：角沉 + 反光 + 进入方向铺色 ---- */
+  var MAX=7.5;
+  document.querySelectorAll('.stat,.prj-card,.gitem,.eng-col,.ai-nav-item').forEach(function(card){
+    card.classList.add('tilt');
+    if(card.matches('a,.gitem'))card.classList.add('qc-target');
+    var fill=document.createElement('span');fill.className='tf-fill';
+    var glare=document.createElement('span');glare.className='tf-glare';
+    card.appendChild(fill);card.appendChild(glare);
+    var rid=0,pend=null;
+    card.addEventListener('mouseenter',function(e){
+      var r=card.getBoundingClientRect();
+      var x=e.clientX-r.left,y=e.clientY-r.top;
+      var l=x,rr=r.width-x,t2=y,b=r.height-y,m=Math.min(l,rr,t2,b);
+      var ex=50,ey=50;
+      if(m===l)ex=0;else if(m===rr)ex=100;else if(m===t2)ey=0;else ey=100;
+      card.style.setProperty('--ex',ex+'%');
+      card.style.setProperty('--ey',ey+'%');
+      card.classList.add('tilting');
+    });
+    card.addEventListener('mousemove',function(e){
+      pend=e;
+      if(!rid)rid=requestAnimationFrame(function(){
+        rid=0;var ev=pend;if(!ev)return;
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+        x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));
+        card.style.setProperty('--rx',((0.5-y)*2*MAX).toFixed(2)+'deg');
+        card.style.setProperty('--ry',((0.5-x)*2*MAX).toFixed(2)+'deg');
+        card.style.setProperty('--gx',(x*100).toFixed(1)+'%');
+        card.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+      });
+    });
+    card.addEventListener('mouseleave',function(){
+      card.classList.remove('tilting');
+      card.style.setProperty('--rx','0deg');
+      card.style.setProperty('--ry','0deg');
+      card.style.setProperty('--gx','-200px');
+      card.style.setProperty('--gy','-200px');
+    });
+  });
 })();
